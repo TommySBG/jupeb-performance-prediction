@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDU-PREDICT - JUPEB Academic Performance Prediction System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8860B;
+            --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 50%, #D4AF37 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(192, 192, 192, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+        
+        .logo-container img {
+            height: 150px;
+            filter: drop-shadow(0 10px 30px rgba(212, 175, 55, 0.3));
+        }
+        
+        .badge-custom {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gold-gradient);
+            color: #1a1a2e;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .feature-item i {
+            color: var(--gold-primary);
+        }
+        
+        .btn-run {
+            background: var(--gold-gradient);
+            border: none;
+            color: #1a1a2e;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .btn-run:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            color: #1a1a2e;
+        }
+        
+        .tech-stack {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tech-stack h4 {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1rem;
+        }
+        
+        .tech-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .project-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .project-info h5 {
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-info p {
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .features {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <img src="static/images/logo.png" alt="EDU-PREDICT Logo">
+            </div>
+            
+            <div class="badge-custom">
+                <i class="bi bi-stars"></i> Final Year Computer Science Project
+            </div>
+            
+            <h1>EDU-PREDICT</h1>
+            
+            <p class="subtitle">JUPEB Academic Performance Prediction System</p>
+            
+            <p class="description">
+                An intelligent Machine Learning system that predicts JUPEB student academic performance 
+                using Random Forest classification. Get personalized recommendations to improve your grades!
+            </p>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>AI-Powered Predictions</span>
+                </div>
+                <div class="feature-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>User Authentication</span>
+                </div>
+                <div class="feature-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Dark/Light Mode</span>
+                </div>
+            </div>
+            
+            <div class="alert alert-info" style="background: rgba(23, 162, 184, 0.2); border-color: rgba(23, 162, 184, 0.3); color: #fff;">
+                <i class="bi bi-info-circle"></i> <strong>Flask Application</strong><br>
+                This is a Python Flask web application. To see the full interactive website, 
+                please run it locally using the instructions below.
+            </div>
+            
+            <div class="project-info text-start">
+                <h5><i class="bi bi-terminal"></i> Run Locally</h5>
+                <pre class="mb-0" style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 0.5rem; color: #0f0;"><code># Navigate to project folder
+cd jupeb_project
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the application
+python app.py
+
+# Open browser
+# http://127.0.0.1:5000</code></pre>
+            </div>
+            
+            <div class="tech-stack">
+                <h4>Technology Stack</h4>
+                <div class="tech-badges">
+                    <span class="tech-badge"><i class="bi bi-filetype-py"></i> Python</span>
+                    <span class="tech-badge"><i class="bi bi-hdd-rack"></i> Flask</span>
+                    <span class="tech-badge"><i class="bi bi-brain"></i> Scikit-learn</span>
+                    <span class="tech-badge"><i class="bi bi-database"></i> SQLite</span>
+                    <span class="tech-badge"><i class="bi bi-bootstrap"></i> Bootstrap 5</span>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-muted">
+                <small><i class="bi bi-mortarboard"></i> Final Year (400 Level) Computer Science Project</small>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
